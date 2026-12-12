@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>このサイトについて ― 太陽の回廊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECE0C0;
+    --paper-deep:#DDCB99;
+    --paper-card:#F4EAD0;
+    --ink:#2B1D12;
+    --ink-soft:#5A4632;
+    --red:#A32B22;
+    --orange:#D9812A;
+    --green:#1E6B4F;
+    --gold:#B8901F;
+    --line:#C9B67F;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Source Serif 4", serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:"Fraunces", serif;
+    font-weight:700;
+    margin:0;
+    color:var(--ink);
+  }
+
+  a{color:var(--red);}
+  a:hover{color:var(--orange);}
+
+  .greca{
+    width:100%;
+    height:14px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 16 L0 8 L8 8 L8 0 L16 0 L16 8 L24 8 L24 16 Z' fill='%231E6B4F'/%3E%3Cpath d='M20 16 L20 8 L28 8 L28 0 L36 0 L36 8 L40 8 L40 16 Z' fill='%23A32B22'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;
+    background-size:40px 14px;
+    opacity:0.85;
+  }
+
+  /* ---------- nav ---------- */
+  header.site-nav{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:22px 6vw;
+    background:var(--paper-deep);
+    border-bottom:1px solid var(--line);
+  }
+  .site-nav .brand{
+    font-family:"Fraunces", serif;
+    font-weight:700;
+    font-size:1.25rem;
+    letter-spacing:0.02em;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .site-nav nav{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .site-nav nav a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    border-bottom:2px solid transparent;
+    padding-bottom:2px;
+  }
+  .site-nav nav a:hover{color:var(--red); border-bottom-color:var(--red);}
+  .site-nav nav a.current{color:var(--red); border-bottom-color:var(--gold);}
+
+  /* ---------- page head ---------- */
+  .page-head{
+    position:relative;
+    text-align:center;
+    padding:64px 6vw 48px;
+    overflow:hidden;
+  }
+  .page-head::before{
+    content:"";
+    position:absolute;
+    top:-40%;
+    left:50%;
+    width:700px;
+    height:700px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(216,129,42,0.16) 0%, rgba(216,129,42,0) 62%);
+    pointer-events:none;
+  }
+  .page-head .mini-sun{
+    width:64px;
+    height:64px;
+    margin:0 auto 20px;
+    position:relative;
+    z-index:1;
+  }
+  .page-head h1{
+    font-size:clamp(2rem, 4vw, 2.8rem);
+    position:relative;
+    z-index:1;
+  }
+  .page-head p{
+    max-width:540px;
+    margin:16px auto 0;
+    color:var(--ink-soft);
+    font-size:0.98rem;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- main ---------- */
+  .main-wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:48px 6vw 90px;
+  }
+
+  .group-title{
+    font-size:1.15rem;
+    margin:0 0 16px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--green);
+    color:var(--red);
+  }
+
+  .link-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:16px;
+    margin-bottom:44px;
+  }
+
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    text-decoration:none;
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent, var(--red));
+    padding:16px 18px;
+    color:var(--ink);
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .link-card:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent, var(--red));
+    color:var(--ink);
+  }
+  .link-card:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+
+  .link-icon{
+    flex-shrink:0;
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4rem;
+    background:var(--paper-deep);
+    border:1px solid var(--line);
+  }
+  .link-text{flex:1; min-width:0;}
+  .link-name{
+    display:block;
+    font-family:"Fraunces", serif;
+    font-weight:700;
+    font-size:0.98rem;
+    color:var(--ink);
+  }
+  .link-desc{
+    display:block;
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+    margin-top:2px;
+  }
+  .link-arrow{
+    flex-shrink:0;
+    font-size:1.3rem;
+    color:var(--accent, var(--red));
+  }
+
+  /* ---------- form ---------- */
+  .form-card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-top:4px solid var(--red);
+    padding:28px 30px 32px;
+    margin-bottom:36px;
+  }
+  .form-intro{
+    margin:0 0 22px;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+  }
+  .form-group{margin-bottom:18px;}
+  .form-label{
+    display:block;
+    font-family:"Fraunces", serif;
+    font-weight:600;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .required{color:var(--red); font-style:normal;}
+  .form-input,
+  .form-textarea{
+    width:100%;
+    background:#FBF5E3;
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-family:"Source Serif 4", serif;
+    font-size:1rem;
+    padding:10px 14px;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .form-input::placeholder,
+  .form-textarea::placeholder{color:#a99a78;}
+  .form-input:focus,
+  .form-textarea:focus{
+    border-color:var(--green);
+    box-shadow:0 0 0 3px rgba(30,107,79,0.18);
+  }
+  .form-textarea{resize:vertical; min-height:150px;}
+  .field-error{
+    display:block;
+    font-size:0.8rem;
+    color:var(--red);
+    margin-top:4px;
+  }
+  .form-submit{
+    background:var(--red);
+    color:var(--paper);
+    border:none;
+    font-family:"Fraunces", serif;
+    font-weight:600;
+    font-size:0.98rem;
+    padding:12px 30px;
+    cursor:pointer;
+  }
+  .form-submit:hover{background:var(--orange);}
+  .form-submit:disabled{opacity:0.5; cursor:not-allowed;}
+
+  .form-success{
+    background:#DDEBDD;
+    border:1px solid var(--green);
+    color:var(--green);
+    padding:14px 18px;
+    text-align:center;
+    margin-bottom:20px;
+  }
+  .form-success p{margin:0;}
+  .form-error-global{
+    background:#F3D9D4;
+    border:1px solid var(--red);
+    color:var(--red);
+    padding:12px 16px;
+    margin-bottom:18px;
+    font-size:0.9rem;
+  }
+
+  .back-link{
+    display:inline-block;
+    text-decoration:none;
+    color:var(--ink-soft);
+    border:1px solid var(--ink-soft);
+    padding:8px 18px;
+    font-size:0.9rem;
+  }
+  .back-link:hover{color:var(--paper); background:var(--ink); border-color:var(--ink);}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--paper);
+    padding:44px 6vw 28px;
+  }
+  .footer-inner{
+    max-width:900px;
+    margin:0 auto;
+  }
+  footer nav.flinks{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 24px;
+    margin-bottom:22px;
+  }
+  footer nav.flinks a{
+    color:var(--paper-deep);
+    text-decoration:none;
+    font-size:0.92rem;
+  }
+  footer nav.flinks a:hover{color:var(--orange);}
+  footer .notice{
+    font-size:0.78rem;
+    color:#9c8f79;
+    line-height:1.7;
+    margin:0 0 8px;
+    max-width:70ch;
+  }
+  .bottom-line{
+    margin-top:28px;
+    padding-top:18px;
+    border-top:1px solid #4a3c2a;
+    font-size:0.78rem;
+    color:#9c8f79;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  @media (max-width:640px){
+    .form-card{padding:22px 18px 26px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .link-card{transition:none;}
+    .link-card:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <a href="index.html" class="brand">太陽の回廊</a>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="blog.html">学びの記録</a>
+    <a href="gallery.html">画廊</a>
+    <a href="about.html" class="current">このサイトについて</a>
+  </nav>
+</header>
+
+<div class="page-head">
+  <svg class="mini-sun" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="太陽の紋章">
+    <g fill="#D9812A">
+      <path d="M120,8 L132,68 L108,68 Z" transform="rotate(0 120 120)"/>
+      <path d="M120,8 L132,68 L108,68 Z" transform="rotate(60 120 120)"/>
+      <path d="M120,8 L132,68 L108,68 Z" transform="rotate(120 120 120)"/>
+      <path d="M120,8 L132,68 L108,68 Z" transform="rotate(180 120 120)"/>
+      <path d="M120,8 L132,68 L108,68 Z" transform="rotate(240 120 120)"/>
+      <path d="M120,8 L132,68 L108,68 Z" transform="rotate(300 120 120)"/>
+    </g>
+    <g fill="#A32B22">
+      <path d="M120,20 L129,68 L111,68 Z" transform="rotate(30 120 120)"/>
+      <path d="M120,20 L129,68 L111,68 Z" transform="rotate(90 120 120)"/>
+      <path d="M120,20 L129,68 L111,68 Z" transform="rotate(150 120 120)"/>
+      <path d="M120,20 L129,68 L111,68 Z" transform="rotate(210 120 120)"/>
+      <path d="M120,20 L129,68 L111,68 Z" transform="rotate(270 120 120)"/>
+      <path d="M120,20 L129,68 L111,68 Z" transform="rotate(330 120 120)"/>
+    </g>
+    <circle cx="120" cy="120" r="66" fill="#ECE0C0" stroke="#B8901F" stroke-width="4"/>
+    <circle cx="120" cy="120" r="50" fill="none" stroke="#1E6B4F" stroke-width="3"/>
+    <circle cx="120" cy="120" r="32" fill="#2B1D12"/>
+    <circle cx="120" cy="94" r="5" fill="#B8901F"/>
+    <circle cx="120" cy="146" r="5" fill="#B8901F"/>
+    <circle cx="94" cy="120" r="5" fill="#B8901F"/>
+    <circle cx="146" cy="120" r="5" fill="#B8901F"/>
+    <circle cx="120" cy="120" r="7" fill="#A32B22"/>
+  </svg>
+  <h1>このサイトについて</h1>
+  <p>古代アメリカの文明と神話を学ぶ個人の資料室です。ご連絡は、以下のSNSかお問い合わせフォームからお願いします。</p>
+</div>
+
+<div class="greca"></div>
+
+<main class="main-wrap">
+
+  <h2 class="group-title">漫画・イラスト掲載サイト</h2>
+  <div class="link-grid">
+
+    <a class="link-card" style="--accent:#A32B22;" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+      <div class="link-icon">📚</div>
+      <div class="link-text">
+        <span class="link-name">ジャンプルーキー</span>
+        <span class="link-desc">オリジナル漫画を掲載中</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" style="--accent:#D9812A;" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+      <div class="link-icon">🎨</div>
+      <div class="link-text">
+        <span class="link-name">Pixiv</span>
+        <span class="link-desc">二次創作はこちらに掲載</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <h2 class="group-title">SNS・その他</h2>
+  <div class="link-grid">
+
+    <a class="link-card" style="--accent:#1E6B4F;" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+      <div class="link-icon">🦋</div>
+      <div class="link-text">
+        <span class="link-name">Bluesky</span>
+        <span class="link-desc">近況・作品のお知らせ</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" style="--accent:#A32B22;" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+      <div class="link-icon">🎬</div>
+      <div class="link-text">
+        <span class="link-name">YouTube(リリポピ)</span>
+        <span class="link-desc">動画チャンネル</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" style="--accent:#D9812A;" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+      <div class="link-icon">🌸</div>
+      <div class="link-text">
+        <span class="link-name">リリポピのホームページ</span>
+        <span class="link-desc">別サイト</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <h2 class="group-title">Azalea72のホームページ</h2>
+  <div class="link-grid">
+
+    <a class="link-card" style="--accent:#1E6B4F;" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+      <div class="link-icon">📖</div>
+      <div class="link-text">
+        <span class="link-name">書評サイト</span>
+        <span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" style="--accent:#A32B22;" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+      <div class="link-icon">🍔</div>
+      <div class="link-text">
+        <span class="link-name">英語サイト(English Site)</span>
+        <span class="link-desc">英語話者と英語学習者に向けたサイト</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-card" style="--accent:#D9812A;" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+      <div class="link-icon">☁️</div>
+      <div class="link-text">
+        <span class="link-name">水彩画サイト</span>
+        <span class="link-desc">水彩画掲載</span>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <h2 class="group-title">お問い合わせフォーム</h2>
+
+  <div class="form-card">
+    <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+    <div data-fs-success class="form-success" style="display:none;">
+      <p>メッセージを送信しました。ありがとうございます!</p>
+    </div>
+
+    <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+    <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+      <div class="form-group">
+        <label class="form-label" for="name">お名前</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="Azalea72" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+        <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+        <span data-fs-error="email" class="field-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+        <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+        <span data-fs-error="message" class="field-error"></span>
+      </div>
+
+      <button class="form-submit" type="submit" data-fs-submit-btn>送信する</button>
+
+    </form>
+  </div>
+
+  <a class="back-link" href="index.html">トップページに戻る</a>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <nav class="flinks">
+      <a href="index.html">ホーム</a>
+      <a href="blog.html">学びの記録</a>
+      <a href="gallery.html">画廊</a>
+      <a href="about.html">このサイトについて</a>
+      <a href="#">Azalea Creative Room</a>
+    </nav>
+    <p class="notice">当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース(トレパク)、無断転載・転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+    <p class="notice">Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+    <div class="bottom-line">
+      <span>© 太陽の回廊 ― 古代アメリカ文明の記録</span>
+      <span>Azalea Creative Room</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
