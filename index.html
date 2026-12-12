@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>五つの太陽 ― メソアメリカ神話の回廊</title>
+<title>太陽の回廊 ― 古代アメリカ文明の記録</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -207,6 +207,23 @@
     margin:0;
   }
 
+  .region-title{
+    font-size:1.15rem;
+    margin:34px 0 16px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--green);
+    color:var(--red);
+  }
+  .region-title:first-of-type{margin-top:0;}
+  .region-title span{
+    font-family:"Source Serif 4", serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin-left:10px;
+  }
+
   /* ---------- timeline ---------- */
   .timeline{
     position:relative;
@@ -370,7 +387,7 @@
 <body>
 
 <header class="site-nav">
-  <div class="brand">五つの太陽</div>
+  <div class="brand">太陽の回廊</div>
   <nav>
     <a href="index.html" class="current">ホーム</a>
     <a href="blog.html">学びの記録</a>
@@ -409,9 +426,9 @@
       <circle cx="120" cy="120" r="7" fill="#A32B22"/>
     </g>
   </svg>
-  <h1>五つの太陽</h1>
-  <div class="subtitle">メソアメリカ神話の回廊</div>
-  <p class="lede">オルメカからアステカまで、太陽と暦が紡いだ神々の物語をたどる小さな資料室。文明の系譜と歴史をたどりながら、これから少しずつ神話の世界を綴っていきます。</p>
+  <h1>太陽の回廊</h1>
+  <div class="subtitle">古代アメリカ文明の記録</div>
+  <p class="lede">メキシコの密林から、アンデスの高地、北アメリカの大河まで。太陽を仰いだ古代アメリカの文明と神話を、これから少しずつたどっていく小さな資料室です。</p>
 </div>
 
 <div class="greca"></div>
@@ -421,8 +438,8 @@
     <div class="section-head">
       <h2>ようこそ</h2>
     </div>
-    <p>メソアメリカとは、現在のメキシコ中南部から中米北西部にかけて広がる文化圏のこと。ここでは数千年にわたり、オルメカ、マヤ、テオティワカン、サポテカ、トルテカ、アステカといった諸文明が興り、独自の暦と文字、そして豊かな神話体系を育みました。</p>
-    <p>中でもアステカの創世神話「五つの太陽」は、幾度も滅び、幾度も生まれ変わってきた世界の姿を描いた壮大な物語です。このサイトでは、その太陽を象徴として、メソアメリカの神々と歴史をゆっくり学び、記録していきます。</p>
+    <p>南北アメリカ大陸では、ユーラシアやアフリカとは別に、独自の文明が数千年にわたって育まれてきました。メキシコから中米にかけてのメソアメリカ、ペルーを中心とするアンデス、そして北アメリカの大地。それぞれの地で人々はトウモロコシやジャガイモを育て、巨大な神殿を築き、星と季節を読みました。</p>
+    <p>地域も言葉も違う文明に共通して見えてくるのが、太陽への強い信仰です。アステカの創世神話「五つの太陽」、インカ帝国の太陽神インティ。このサイトでは太陽を象徴に、古代アメリカの文明と神話をゆっくり学び、記録していきます。</p>
   </div>
   <svg class="motif" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="10" y="10" width="100" height="100" fill="none" stroke="#1E6B4F" stroke-width="3"/>
@@ -436,8 +453,10 @@
   <div class="inner">
     <div class="section-head">
       <h2>文明の系譜</h2>
-      <p>時代も地域も異なる、メソアメリカを彩った主要な文明たち。</p>
+      <p>三つの地域に分けて、古代アメリカを彩った主な文明をたどる。</p>
     </div>
+
+    <h3 class="region-title">メソアメリカ <span>メキシコ〜中米</span></h3>
     <div class="civ-grid">
       <div class="civ-card" style="--accent:#A32B22;">
         <h3>オルメカ</h3>
@@ -455,19 +474,47 @@
         <p>「太陽のピラミッド」と「月のピラミッド」を擁する巨大都市文明。メソアメリカ全域に広く影響を及ぼしたが、担い手となった民族の詳細は今も謎に包まれている。</p>
       </div>
       <div class="civ-card" style="--accent:#A32B22;">
-        <h3>サポテカ</h3>
-        <span class="era">前500年頃 〜 後800年頃</span>
-        <p>オアハカ盆地を拠点に、山上都市モンテ・アルバンを築いた文明。独自の文字体系と暦を用い、周辺文明との交流も盛んだった。</p>
-      </div>
-      <div class="civ-card" style="--accent:#D9812A;">
-        <h3>トルテカ</h3>
-        <span class="era">10世紀 〜 12世紀</span>
-        <p>後古典期初頭、トゥーラを中心に栄えた武人的国家。羽毛の蛇ケツァルコアトルへの信仰を広め、後のアステカの理想像ともなった。</p>
-      </div>
-      <div class="civ-card" style="--accent:#1E6B4F;">
         <h3>アステカ(メシカ)</h3>
         <span class="era">14世紀 〜 1521年</span>
         <p>湖上都市テノチティトランを首都とした、メソアメリカ最後の大帝国。「五つの太陽」の神話を国家の中心に据え、太陽神トナティウを篤く祀った。</p>
+      </div>
+    </div>
+
+    <h3 class="region-title">アンデス <span>ペルー〜ボリビア周辺</span></h3>
+    <div class="civ-grid">
+      <div class="civ-card" style="--accent:#D9812A;">
+        <h3>カラル</h3>
+        <span class="era">前3000年頃 〜 前1800年頃</span>
+        <p>ペルー中部の海岸近くに築かれた、南北アメリカ最古級の都市文明。大規模な神殿や広場を備えていた。</p>
+      </div>
+      <div class="civ-card" style="--accent:#1E6B4F;">
+        <h3>チャビン</h3>
+        <span class="era">前900年頃 〜 前200年頃</span>
+        <p>チャビン・デ・ワンタルの神殿を中心に栄えた宗教文化。ジャガーなど猫科動物を思わせる神像が刻まれ、アンデス各地に影響を広げた。</p>
+      </div>
+      <div class="civ-card" style="--accent:#A32B22;">
+        <h3>ナスカとモチェ</h3>
+        <span class="era">紀元前後 〜 8世紀頃</span>
+        <p>南海岸のナスカは巨大な地上絵で、北海岸のモチェは精巧な土器と金細工で知られる。同じアンデスでも気候と暮らしに応じた個性が育った。</p>
+      </div>
+      <div class="civ-card" style="--accent:#D9812A;">
+        <h3>インカ</h3>
+        <span class="era">13世紀頃 〜 1533年</span>
+        <p>クスコを都とし、アンデス一帯を治めた帝国。文字の代わりに縄の結び目(キープ)で情報を記録し、太陽神インティを最高神として祀った。</p>
+      </div>
+    </div>
+
+    <h3 class="region-title">北アメリカ <span>現在のアメリカ合衆国周辺</span></h3>
+    <div class="civ-grid">
+      <div class="civ-card" style="--accent:#1E6B4F;">
+        <h3>アナサジ</h3>
+        <span class="era">紀元前後 〜 13世紀頃</span>
+        <p>北米南西部の乾いた大地で、トウモロコシ栽培を営んだ人々。メサ・ヴェルデなどに残る断崖の集落(クリフ・ドウェリング)で知られる。</p>
+      </div>
+      <div class="civ-card" style="--accent:#A32B22;">
+        <h3>ミシシッピ文化(カホキア)</h3>
+        <span class="era">9世紀頃 〜 14世紀頃</span>
+        <p>ミシシッピ川流域で栄えた、土を盛り上げたマウンドの文化。中心都市カホキアには巨大なマウンドが築かれ、北米でも屈指の規模を誇った。</p>
       </div>
     </div>
   </div>
@@ -476,35 +523,40 @@
 <section>
   <div class="section-head">
     <h2>歴史の年表</h2>
-    <p>メソアメリカ文明の大きな流れを、四つの時代でたどる。</p>
+    <p>古代アメリカの大きな流れを、五つの時代でたどる。</p>
   </div>
   <div class="timeline">
     <div class="era-block">
-      <h3>先古典期</h3>
-      <span class="years">前2000年頃 〜 後250年頃</span>
-      <p>定住農耕とトウモロコシ栽培の広がりとともに、オルメカ文明が興る。神殿や巨石彫刻など、後の文明の礎となる文化要素がこの時期に形づくられた。</p>
+      <h3>人びとの到来と狩猟採集の時代</h3>
+      <span class="years">1万数千年以上前 〜 前3000年頃</span>
+      <p>人びとがアメリカ大陸へ渡り、各地へ広がっていった長い時代。到来の時期やルートは今も研究が続いている。やがてトウモロコシやジャガイモなどの栽培が始まる。</p>
     </div>
     <div class="era-block">
-      <h3>古典期</h3>
-      <span class="years">250年 〜 900年頃</span>
-      <p>マヤの都市国家群とテオティワカンが並び立ち、文字・暦・天文学が高度に発展する。壮麗な神殿建築とともに、多くの神話や儀礼が体系化された時代。</p>
+      <h3>農耕と最初の都市</h3>
+      <span class="years">前3000年頃 〜 前200年頃</span>
+      <p>アンデスのカラル、メソアメリカのオルメカ、そしてチャビンと、神殿を持つ都市や宗教文化が各地に現れる。</p>
     </div>
     <div class="era-block">
-      <h3>後古典期</h3>
-      <span class="years">900年 〜 1521年</span>
-      <p>テオティワカンの衰退後、トルテカが台頭し、やがてアステカ(メシカ)が中央高原を統一。諸都市の興亡が繰り返される中、五つの太陽の神話が国家宗教の中核となる。</p>
+      <h3>諸文明の繁栄</h3>
+      <span class="years">紀元前後 〜 900年頃</span>
+      <p>マヤやテオティワカン、ナスカやモチェ、北米南西部のアナサジなど、各地で独自の文化が花開いた。文字・暦・天文学や、土木・織物・金工の技術が発展する。</p>
     </div>
     <div class="era-block">
-      <h3>征服と終焉</h3>
-      <span class="years">1519年 〜 1521年</span>
-      <p>スペイン人エルナン・コルテスの遠征により、1521年にアステカの首都テノチティトランが陥落。数千年続いたメソアメリカ独自の文明世界は、大きな転換点を迎える。</p>
+      <h3>帝国と大規模集落の時代</h3>
+      <span class="years">900年頃 〜 16世紀</span>
+      <p>メソアメリカではアステカ、アンデスではインカが大きな帝国を築く。北米のミシシッピ川流域でもカホキアなど、マウンドを備えた大きな集落が栄えた。</p>
+    </div>
+    <div class="era-block">
+      <h3>ヨーロッパ人との接触と征服</h3>
+      <span class="years">1519年 〜 1530年代</span>
+      <p>1521年にアステカの首都テノチティトランが陥落し、1533年にはインカの都クスコがスペイン勢力の手に落ちる。古代アメリカの文明世界は大きな転換点を迎えた。</p>
     </div>
   </div>
 </section>
 
 <section class="teaser">
-  <h2>神々の物語は、これから少しずつ</h2>
-  <p>太陽と暦、創造と破壊をめぐる神話の断片を、学びの記録として綴っていきます。挿絵や漫画は画廊にまとめる予定です。</p>
+  <h2>文明の物語は、これから少しずつ</h2>
+  <p>太陽と暦、神殿と神話をめぐる断片を、学びの記録として綴っていきます。挿絵や漫画は画廊にまとめる予定です。</p>
   <div class="links">
     <a href="blog.html">学びの記録を見る</a>
     <a href="gallery.html">画廊を見る</a>
@@ -514,7 +566,7 @@
 <footer>
   <div class="footer-grid">
     <div>
-      <h3>五つの太陽</h3>
+      <h3>太陽の回廊</h3>
       <nav class="flinks">
         <a href="index.html">ホーム</a>
         <a href="blog.html">学びの記録</a>
@@ -535,7 +587,7 @@
     </div>
   </div>
   <div class="bottom-line">
-    <span>© 五つの太陽 ― メソアメリカ神話の回廊</span>
+    <span>© 太陽の回廊 ― 古代アメリカ文明の記録</span>
     <span>Azalea Creative Room</span>
   </div>
 </footer>
